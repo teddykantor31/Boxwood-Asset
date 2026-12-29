@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boxwood Learning Center — Asset Management</title>
+  <link rel="icon" type="image/svg+xml" href="assets/boxwood-emblem.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Auth Overlay (shown in Supabase Cloud Mode when signed out) -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="auth-brand auth-brand-stacked">
+        <img src="assets/boxwood-logo.webp" alt="Boxwood Learning Center" class="auth-logo-img" />
+        <p>Asset &amp; Equipment Management</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="signin">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup">Create Account</button>
+      </div>
+
+      <button type="button" id="google-signin-btn" class="btn btn-google btn-full">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <div class="auth-divider"><span>or use email &amp; password</span></div>
+
+      <form id="auth-form" class="auth-form">
+        <div id="auth-fullname-group" class="form-group hidden">
+          <label for="auth-fullname">Full Name</label>
+          <input id="auth-fullname" type="text" placeholder="e.g. Elena Vance" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Email Address</label>
+          <input id="auth-email" type="email" required placeholder="example@boxwoodnj.org" />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" />
+        </div>
+        <div id="auth-error" class="alert alert-danger hidden"></div>
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-full">Sign In to Boxwood</button>
+      </form>
+
+      <div class="auth-footer">
+        <button type="button" id="use-local-demo-btn" class="btn btn-ghost btn-sm">Switch to Local Demo Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pending Admin Approval Screen -->
+  <div id="pending-approval-screen" class="auth-screen hidden">
+    <div class="auth-card" style="text-align:center">
+      <div class="auth-brand auth-brand-stacked">
+        <img src="assets/boxwood-logo.webp" alt="Boxwood Learning Center" class="auth-logo-img" />
+      </div>
+      <div class="alert alert-warning" style="margin-bottom:16px;text-align:left">
+        <strong>Pending Admin Approval</strong><br/>
+        Your account (<span id="pending-user-email" class="mono"></span>) has been created, but an Administrator at Boxwood Learning Center must approve your access before you can view or edit assets.
+      </div>
+      <div style="display:flex;gap:8px;flex-direction:column">
+        <button type="button" id="pending-refresh-btn" class="btn btn-primary btn-full">Check Approval Status</button>
+        <button type="button" id="pending-signout-btn" class="btn btn-outline btn-full">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-emblem">
+          <img src="assets/boxwood-emblem.svg" alt="Boxwood Learning Center" class="sidebar-logo-img" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Boxwood</span>
+          <span class="brand-sub">Learning Center</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <div class="nav-section-label">Overview</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="assets">
+          <span class="nav-icon">📦</span><span>All Assets</span>
+          <span id="nav-asset-count" class="nav-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="custody">
+          <span class="nav-icon">🔄</span><span>Check-In / Out</span>
+        </button>
+
+        <div class="nav-section-label">Operations</div>
+        <button class="nav-item" data-view="maintenance">
+          <span class="nav-icon">🛠️</span><span>Maintenance &amp; Warranties</span>
+        </button>
+        <button class="nav-item" data-view="labels">
+          <span class="nav-icon">🏷️</span><span>Labels &amp; QR Scanner</span>
+        </button>
+        <button class="nav-item" data-view="depreciation">
+          <span class="nav-icon">📉</span><span>Depreciation &amp; Reports</span>
+        </button>
+
+        <div class="nav-section-label">Administration</div>
+        <button class="nav-item" data-view="users">
+          <span class="nav-icon">👥</span><span>Users &amp; Roles</span>
+        </button>
+        <button class="nav-item" data-view="taxonomy">
+          <span class="nav-icon">🗂️</span><span>Categories &amp; Locations</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙️</span><span>Settings &amp; Cloud Sync</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="plan-pill">
+          <span class="dot-live"></span>
+          <span>Unlimited Assets &amp; Users</span>
+        </div>
+        <div id="user-chip" class="user-chip">
+          <div class="user-avatar" id="user-avatar">EV</div>
+          <div class="user-meta">
+            <div class="user-name" id="user-name">Elena Vance</div>
+            <div class="user-role" id="user-role">Admin • Local Mode</div>
+          </div>
+        </div>
+        <button id="sidebar-signout-btn" class="btn btn-sidebar-signout btn-sm" type="button">🚪 Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="btn-icon mobile-only" aria-label="Toggle menu">☰</button>
+          <div class="global-search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="global-search-input" type="search" placeholder="Search assets, tags (BLC-0001), serials, or scan barcode..." autocomplete="off" />
+            <kbd class="kbd-hint">/</kbd>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span id="mode-badge" class="mode-badge mode-local" title="Data storage mode">Local Demo Mode</span>
+          <button id="quick-scan-btn" class="btn btn-outline btn-sm" title="Open QR & Barcode Scanner">📷 Scan Tag</button>
+          <button id="quick-add-asset-btn" class="btn btn-primary btn-sm">+ Add Asset</button>
+          <button id="topbar-signout-btn" class="btn btn-outline btn-sm" type="button" title="Sign Out">Sign Out</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <!-- Views rendered dynamically by js/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-container" class="modal-container"></div>
+  </div>
+
+  <!-- Print Label Sheet (only visible when printing) -->
+  <div id="print-sheet" class="print-sheet"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      var warn = document.createElement('div');
+      warn.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#991b1b;color:#fff;padding:12px 20px;font-family:sans-serif;font-size:14px;text-align:center;';
+      warn.innerHTML = '<strong>Opened via file://</strong> — Browsers block JavaScript modules over file://. Double-click <strong>Start Boxwood Assets.bat</strong> (or deploy to a web host) to open over <code>http://localhost:8080</code>.';
+      document.body.appendChild(warn);
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

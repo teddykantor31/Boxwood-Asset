@@ -1,0 +1,3 @@
+asset_tag,name,category,location,department,brand,model,serial_number,purchase_date,purchase_cost,warranty_expiry,vendor
+BLC-0011,Dell OptiPlex 7010 Front Desk PC,IT & Computers,Admin & Front Office,Administration,Dell,OptiPlex 7010,DL7010-5512,2026-02-15,899.00,2029-02-15,CDW-G Education
+BLC-0012,Vernier LabQuest 3 Data Interface,Lab & STEM Equipment,Main Campus - Room 204,STEM & Science,Vernier,LabQuest 3,VRN-LQ3-882,2026-03-10,429.00,2028-03-10,Vernier Science Education

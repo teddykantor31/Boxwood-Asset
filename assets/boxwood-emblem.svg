@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+  <!-- Outer circle -->
+  <path d="M27.5 47.5A20 20 0 1 1 36.5 47.5" stroke="#2D2D2D" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Pencil trunk & branches -->
+  <path d="M30 45V21M34 45V21" stroke="#2D2D2D" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M30 33L22 27M34 33L42 27M30 26L23 20M34 26L41 20" stroke="#2D2D2D" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Pencil tip -->
+  <path d="M29 45L32 54L35 45Z" fill="#E0A12E"/>
+  <path d="M31 51L32 54L33 51Z" fill="#2D2D2D"/>
+  <!-- Leaves (Forest Green, Olive Green, Warm Gold) -->
+  <ellipse cx="26" cy="14" rx="3" ry="1.8" transform="rotate(-35 26 14)" fill="#E0A12E"/>
+  <ellipse cx="37" cy="14" rx="3" ry="1.8" transform="rotate(35 37 14)" fill="#0F6D45"/>
+  <ellipse cx="21" cy="18" rx="3" ry="1.8" transform="rotate(-55 21 18)" fill="#0F6D45"/>
+  <ellipse cx="42" cy="18" rx="3" ry="1.8" transform="rotate(55 42 18)" fill="#7CB342"/>
+  <ellipse cx="18" cy="24" rx="3" ry="1.8" transform="rotate(-15 18 24)" fill="#E0A12E"/>
+  <ellipse cx="46" cy="24" rx="3" ry="1.8" transform="rotate(15 46 24)" fill="#0F6D45"/>
+  <ellipse cx="35" cy="19" rx="2.6" ry="1.6" transform="rotate(20 35 19)" fill="#E0A12E"/>
+  <ellipse cx="27" cy="21" rx="2.6" ry="1.6" transform="rotate(-20 27 21)" fill="#7CB342"/>
+</svg>
